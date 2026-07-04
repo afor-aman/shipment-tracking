@@ -1,0 +1,167 @@
+:root {
+  --bg: #0f1216;
+  --card: #191d24;
+  --border: #2a3039;
+  --text: #e7ebf0;
+  --muted: #9aa4b2;
+  --accent: #4f8cff;
+  --good: #2ecc71;
+  --warn: #f1c40f;
+  --bad: #e74c3c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mobile-first: single column, comfortable tap targets. */
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 4px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.progress .dot {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+}
+
+.progress .dot.done {
+  background: var(--good);
+}
+
+.progress .dot.active {
+  background: var(--accent);
+}
+
+label.file {
+  display: block;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 24px 12px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+input[type="file"] {
+  display: none;
+}
+
+img.preview {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 12px;
+  display: block;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.alert {
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+  font-size: 0.92rem;
+}
+
+.alert.retake {
+  background: rgba(241, 196, 15, 0.12);
+  border: 1px solid var(--warn);
+  color: var(--warn);
+}
+
+.alert.error {
+  background: rgba(231, 76, 60, 0.12);
+  border: 1px solid var(--bad);
+  color: var(--bad);
+}
+
+.verdict {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.verdict.VERIFIED {
+  color: var(--good);
+}
+
+.verdict.NEEDS_HUMAN_REVIEW {
+  color: var(--warn);
+}
+
+.verdict.REJECTED {
+  color: var(--bad);
+}
+
+dl {
+  margin: 12px 0 0;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 10px;
+}
+
+dd {
+  margin: 2px 0 0;
+}
